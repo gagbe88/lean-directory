@@ -10,7 +10,6 @@ private theorem mod128_eq (x : Std.U64) :
   exact lt_trans hb (by norm_num)
 
 /-- `u64::try_from` on a `u128`: on success the value is unchanged. -/
-@[step]
 private theorem try_from_u128_u64_spec (i : Std.U128) :
     U64.Insts.CoreConvertTryFromU128TryFromIntError.try_from i
       ⦃ r => match r with
@@ -58,6 +57,7 @@ private theorem deposit_key
         | none => simp_all
         | some val1 =>
           step*
+          step with try_from_u128_u64_spec
           cases r with
           | Ok x =>
             simp only [core.result.Result.ok, WP.spec_ok]
@@ -137,6 +137,7 @@ private theorem withdraw_eq
         | none => simp_all
         | some val1 =>
           step*
+          step with try_from_u128_u64_spec
           cases r with
           | Ok x =>
             simp only [core.result.Result.ok, WP.spec_ok]
